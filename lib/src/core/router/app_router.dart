@@ -20,12 +20,38 @@ import 'package:gym_member_app/src/features/buy/cart_page.dart';
 import 'package:gym_member_app/src/features/buy/checkout_page.dart';
 import 'package:gym_member_app/src/features/fitness_chat/fitness_chat_page.dart';
 import 'package:gym_member_app/src/features/support/support_bot_page.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
+
+bool _hasActiveSession() {
+  try {
+    return Supabase.instance.client.auth.currentSession != null;
+  } catch (_) {
+    return false;
+  }
+}
+
+bool _isPublicPath(String path) {
+  return path == '/splash' ||
+      path == '/onboarding' ||
+      path == '/profile-setup' ||
+      path == '/explore' ||
+      path == '/login' ||
+      path == '/checkin' ||
+      path.startsWith('/gym/');
+}
 
 final appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: '/splash',
+  redirect: (_, state) {
+    final path = state.uri.path;
+    if (!_isPublicPath(path) && !_hasActiveSession()) {
+      return '/explore';
+    }
+    return null;
+  },
   routes: [
     GoRoute(path: '/splash', builder: (_, state) => const SplashPage()),
     GoRoute(path: '/onboarding', builder: (_, state) => const OnboardingPage()),

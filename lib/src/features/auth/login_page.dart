@@ -107,7 +107,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
       if (!mounted) return;
 
-      final repo = MemberRepository(client);
+      final repo = ref.read(memberRepositoryProvider);
 
       if (await ProfileSetupPrefs.isCompleted()) {
         final local = await ProfileSetupPrefs.load();

@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:app_links/app_links.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:gym_member_app/src/core/router/app_router.dart';
 import 'package:gym_member_app/src/features/attendance/attendance_qr.dart';
@@ -15,12 +18,21 @@ class DeepLinkListener extends StatefulWidget {
 
 class _DeepLinkListenerState extends State<DeepLinkListener> {
   final AppLinks _appLinks = AppLinks();
+  StreamSubscription<Uri>? _linkSubscription;
 
   @override
   void initState() {
     super.initState();
-    _appLinks.getInitialLink().then(_handleUri);
-    _appLinks.uriLinkStream.listen(_handleUri);
+    if (!kIsWeb) {
+      _appLinks.getInitialLink().then(_handleUri);
+      _linkSubscription = _appLinks.uriLinkStream.listen(_handleUri);
+    }
+  }
+
+  @override
+  void dispose() {
+    _linkSubscription?.cancel();
+    super.dispose();
   }
 
   void _handleUri(Uri? uri) {

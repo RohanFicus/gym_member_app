@@ -19,12 +19,22 @@ class AttendanceVisitInfo {
   }
 
   factory AttendanceVisitInfo.fromMap(Map<String, dynamic> map) {
+    final parsed = tryFromMap(map);
+    if (parsed == null) {
+      throw const FormatException('Invalid attendance record.');
+    }
+    return parsed;
+  }
+
+  static AttendanceVisitInfo? tryFromMap(Map<String, dynamic> map) {
+    final rawIn = map['check_in_at'] as String?;
+    final checkIn = rawIn == null ? null : DateTime.tryParse(rawIn)?.toLocal();
+    if (checkIn == null) return null;
+    final rawOut = map['check_out_at'] as String?;
     return AttendanceVisitInfo(
       recordId: map['id'] as String?,
-      checkIn: DateTime.parse(map['check_in_at'] as String).toLocal(),
-      checkOut: map['check_out_at'] == null
-          ? null
-          : DateTime.parse(map['check_out_at'] as String).toLocal(),
+      checkIn: checkIn,
+      checkOut: rawOut == null ? null : DateTime.tryParse(rawOut)?.toLocal(),
     );
   }
 }
@@ -48,11 +58,6 @@ String visitDayLabel(DateTime date) {
 }
 
 String visitDateLabel(DateTime date) {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final day = DateTime(date.year, date.month, date.day);
-  if (day == today) return DateFormat('MMM d').format(date);
-  if (day == today.subtract(const Duration(days: 1))) return DateFormat('MMM d').format(date);
   return DateFormat('MMM d').format(date);
 }
 
@@ -68,7 +73,8 @@ String visitSectionTitle(DateTime date) {
 Map<String, List<AttendanceVisitInfo>> groupVisitsByDay(List<Map<String, dynamic>> records) {
   final grouped = <String, List<AttendanceVisitInfo>>{};
   for (final record in records) {
-    final visit = AttendanceVisitInfo.fromMap(record);
+    final visit = AttendanceVisitInfo.tryFromMap(record);
+    if (visit == null) continue;
     final key = DateFormat('yyyy-MM-dd').format(visit.checkIn);
     grouped.putIfAbsent(key, () => []).add(visit);
   }

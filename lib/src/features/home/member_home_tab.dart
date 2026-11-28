@@ -77,6 +77,9 @@ class _MemberHomeTabState extends ConsumerState<MemberHomeTab> {
         final recentAttendance = snap.data![3] as List<Map<String, dynamic>>;
 
         final isCheckedIn = openRecord != null;
+        final openCheckInAt = openRecord == null
+            ? null
+            : DateTime.tryParse(openRecord['check_in_at'] as String? ?? '')?.toLocal();
         final todayName = _dayNames[DateTime.now().weekday - 1];
         final slot = _slotInfo(hoursRow, todayName, colorScheme.primary, semantics);
         final profile = profileAsync.valueOrNull;
@@ -153,10 +156,10 @@ class _MemberHomeTabState extends ConsumerState<MemberHomeTab> {
                   ],
                 ),
               ),
-              if (isCheckedIn) ...[
+              if (openCheckInAt != null) ...[
                 const SizedBox(height: 10),
                 HomeCheckInBanner(
-                  checkInAt: DateTime.parse(openRecord['check_in_at'] as String).toLocal(),
+                  checkInAt: openCheckInAt,
                   onOpenAttendance: widget.onGoToAttendance,
                 ),
               ],

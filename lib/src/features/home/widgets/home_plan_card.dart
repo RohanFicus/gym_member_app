@@ -22,6 +22,10 @@ class HomePlanCard extends StatelessWidget {
     final remaining = pendingAmount(planPrice: total, amountPaid: paid);
     final isDue = isPaymentDue(subscription.paymentStatus);
     final daysLeft = renewalDaysLeft(subscription.endDate);
+    final startDate = DateTime.tryParse(subscription.startDate);
+    final endDate = DateTime.tryParse(subscription.endDate);
+    final startLabel = startDate == null ? '—' : dateFormat.format(startDate);
+    final endLabel = endDate == null ? '—' : dateFormat.format(endDate);
 
     return Container(
       decoration: BoxDecoration(
@@ -96,7 +100,7 @@ class HomePlanCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${dateFormat.format(DateTime.parse(subscription.startDate))} → ${dateFormat.format(DateTime.parse(subscription.endDate))}',
+                  '$startLabel → $endLabel',
                   style: theme.textTheme.labelSmall?.copyWith(color: semantics.mutedText),
                 ),
                 const SizedBox(height: 14),

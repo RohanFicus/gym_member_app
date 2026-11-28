@@ -21,13 +21,14 @@ class PaymentDuesList extends StatelessWidget {
         planPrice: subscription.planPrice.toDouble(),
         amountPaid: subscription.amountPaid.toDouble(),
       );
+      final endDate = DateTime.tryParse(subscription.endDate);
       alerts.add(
         _DueAlert(
           title: 'Payment due',
           subtitle: subscription.planName,
           amount: remaining,
           status: subscription.paymentStatus.toUpperCase(),
-          dueLabel: 'Plan ends ${DateFormat.yMMMd().format(DateTime.parse(subscription.endDate))}',
+          dueLabel: endDate == null ? 'Plan ends —' : 'Plan ends ${DateFormat.yMMMd().format(endDate)}',
           accent: semantics.accentCoral,
         ),
       );
@@ -78,7 +79,7 @@ class PaymentDuesList extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: alerts.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (_, i) => _DueCard(alert: alerts[i]),
       ),
     );

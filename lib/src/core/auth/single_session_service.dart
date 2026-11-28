@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:gym_member_app/src/core/onboarding/profile_setup_prefs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -95,6 +96,7 @@ class SingleSessionService {
       }
     }
     await _prefs.remove(_prefsKey);
+    await ProfileSetupPrefs.clear();
     await _client.auth.signOut(scope: SignOutScope.local);
   }
 
@@ -179,6 +181,7 @@ class SingleSessionService {
     try {
       await stopMonitoring();
       await _prefs.remove(_prefsKey);
+      await ProfileSetupPrefs.clear();
       await _client.auth.signOut(scope: SignOutScope.local);
       await _onTakeover?.call();
     } finally {

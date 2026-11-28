@@ -21,8 +21,11 @@ class CheckInStatusCard extends StatelessWidget {
 
     final statusLabel = isCheckedIn ? 'Checked in' : 'Checked out';
     final statusColor = isCheckedIn ? colorScheme.primary : semantics.mutedText;
+    final checkInAt = openRecord == null
+        ? null
+        : DateTime.tryParse(openRecord!['check_in_at'] as String? ?? '')?.toLocal();
     final subtitle = isCheckedIn
-        ? 'Since ${DateFormat.jm().format(DateTime.parse(openRecord!['check_in_at'] as String).toLocal())}'
+        ? (checkInAt == null ? 'Checked in' : 'Since ${DateFormat.jm().format(checkInAt)}')
         : 'Tap Attendance tab to check in at the gym';
 
     return Container(

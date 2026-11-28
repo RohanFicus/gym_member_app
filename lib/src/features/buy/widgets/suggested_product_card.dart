@@ -82,7 +82,7 @@ class SuggestedProductCard extends StatelessWidget {
                     Image.network(
                       imageUrl!,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => ProductImagePlaceholder(
+                      errorBuilder: (_, _, _) => ProductImagePlaceholder(
                         colorScheme: colorScheme,
                       ),
                     )

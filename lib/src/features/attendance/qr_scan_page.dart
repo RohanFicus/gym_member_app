@@ -47,7 +47,27 @@ class _QrScanPageState extends State<QrScanPage> {
       body: Column(
         children: [
           Expanded(
-            child: MobileScanner(onDetect: _onDetect),
+            child: MobileScanner(
+              onDetect: _onDetect,
+              errorBuilder: (context, error, _) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.videocam_off_rounded, size: 42),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Camera unavailable (${error.errorCode.name}). '
+                        'Allow camera access in browser or device settings (HTTPS required on web).',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(16),

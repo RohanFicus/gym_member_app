@@ -21,7 +21,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Test Gym'), findsOneWidget);
+    expect(find.text('TEST GYM'), findsOneWidget);
   });
 
   testWidgets('AttendanceMethodCard lays out inside ListView', (tester) async {

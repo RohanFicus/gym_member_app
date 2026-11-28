@@ -123,7 +123,7 @@ class _GymsDirectoryTabState extends ConsumerState<GymsDirectoryTab> {
                 selectedFacilityKey: _facilityFilter,
                 onFacilitySelected: (key) => setState(() => _facilityFilter = key),
               ),
-              if (showLinkedInResults && linkedGym != null) ...[
+              if (showLinkedInResults) ...[
                 const SizedBox(height: _sectionGap),
                 const HomeSectionLabel(title: 'Your gym', icon: Icons.star_rounded),
                 GymListTile(

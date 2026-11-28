@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gym_member_app/src/core/data/member_repository.dart';
 import 'package:gym_member_app/src/core/ui/shimmer_placeholders.dart';
 import 'package:gym_member_app/src/core/theme/app_theme_extensions.dart';
-import 'package:gym_member_app/src/features/attendance/widgets/attendance_history_summary.dart';
 import 'package:gym_member_app/src/features/attendance/widgets/attendance_visit_card.dart';
 import 'package:gym_member_app/src/features/attendance/widgets/attendance_visit_utils.dart';
 import 'package:gym_member_app/src/features/home/widgets/home_section_label.dart';
@@ -73,10 +72,6 @@ class _MyAttendancePageState extends ConsumerState<MyAttendancePage> {
           final rows = snap.data ?? [];
           final grouped = groupVisitsByDay(rows);
           final dayKeys = sortedDayKeys(grouped);
-          final activeSessions = rows
-              .where((r) => r['check_out_at'] == null)
-              .length;
-          final monthCount = visitsThisMonth(rows);
 
           return RefreshIndicator(
             onRefresh: () async {

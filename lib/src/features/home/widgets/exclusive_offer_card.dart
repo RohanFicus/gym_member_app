@@ -16,12 +16,11 @@ class ExclusiveOfferCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final endAt = DateTime.tryParse(offer['end_at'] as String? ?? '');
     final rawDesign = offer['card_design'];
     final design = rawDesign is Map ? Map<String, dynamic>.from(rawDesign) : null;
 
-    final primary = Color(design?['primary_color'] as int? ?? AppTheme.wellnessPrimary.value);
+    final primary = Color(design?['primary_color'] as int? ?? AppTheme.wellnessPrimary.toARGB32());
     final secondary = Color(design?['secondary_color'] as int? ?? 0xFF4DD0E1);
     final textColor = Color(design?['text_color'] as int? ?? 0xFFFFFFFF);
     final badgeText = design?['badge_text'] as String? ?? 'LIMITED OFFER';

@@ -9,11 +9,9 @@ import 'package:gym_member_app/src/features/attendance/check_in_flow.dart';
 import 'package:gym_member_app/src/features/attendance/qr_scan_page.dart';
 import 'package:gym_member_app/src/features/attendance/widgets/attendance_method_card.dart';
 import 'package:gym_member_app/src/features/attendance/widgets/attendance_stats_row.dart';
-import 'package:gym_member_app/src/features/attendance/widgets/attendance_status_hero.dart';
 import 'package:gym_member_app/src/features/home/widgets/home_recent_attendance_section.dart';
 import 'package:gym_member_app/src/features/home/widgets/home_section_label.dart';
 import 'package:gym_member_app/src/features/attendance/my_attendance_page.dart';
-import 'package:intl/intl.dart';
 
 class MemberAttendanceTab extends ConsumerStatefulWidget {
   const MemberAttendanceTab({super.key, required this.member});
@@ -170,7 +168,6 @@ class _MemberAttendanceTabState extends ConsumerState<MemberAttendanceTab> {
     final semantics = context.appColors;
     final colorScheme = theme.colorScheme;
     final repo = ref.read(memberRepositoryProvider);
-    final timeFormat = DateFormat('MMM d · h:mm a');
     return FutureBuilder<List<dynamic>>(
       key: ValueKey(_reloadToken),
       future: Future.wait<dynamic>([
@@ -197,9 +194,6 @@ class _MemberAttendanceTabState extends ConsumerState<MemberAttendanceTab> {
         final recentRecords = allRecords.take(5).toList();
 
         final isCheckedIn = open != null;
-        final checkInSince = open == null
-            ? null
-            : timeFormat.format(DateTime.parse(open['check_in_at'] as String).toLocal());
         final hasCoords = gym?['latitude'] != null && gym?['longitude'] != null;
         final radius = gym?['check_in_radius_meters'] ?? 150;
 
@@ -230,7 +224,7 @@ class _MemberAttendanceTabState extends ConsumerState<MemberAttendanceTab> {
                 title: 'At gym (location)',
                 subtitle: hasCoords
                     ? 'Must be within ${radius}m of the gym entrance'
-                    : 'Gym GPS not set — ask staff or use QR',
+                    : 'Gym GPS not set — ask staff to configure coordinates',
                 buttonLabel: isCheckedIn ? 'Check out with location' : 'Check in with location',
                 onPressed: () => _locationAttendance(gym, open),
                 loading: _busy,
@@ -264,7 +258,7 @@ class _MemberAttendanceTabState extends ConsumerState<MemberAttendanceTab> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Location check-in needs gym coordinates. QR check-in still works.',
+                          'Attendance check-in requires gym coordinates. Ask staff to configure the gym location.',
                           style: theme.textTheme.labelSmall,
                         ),
                       ),

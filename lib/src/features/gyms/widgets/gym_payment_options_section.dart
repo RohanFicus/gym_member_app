@@ -89,7 +89,7 @@ class GymPaymentOptionsSection extends StatelessWidget {
                         imageUrlForPath(visible[i]['qr_image_path'] as String?) ?? '',
                         height: 180,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const SizedBox(
+                        errorBuilder: (_, _, _) => const SizedBox(
                           height: 80,
                           child: Center(child: Text('Could not load QR image')),
                         ),

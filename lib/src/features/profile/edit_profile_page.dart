@@ -131,7 +131,10 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     if (Supabase.instance.client.auth.currentSession == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => context.go('/explore'));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) context.go('/explore');
+      });
+      return const SizedBox.shrink();
     }
 
     final profileAsync = ref.watch(memberProfileProvider);

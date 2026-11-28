@@ -6,7 +6,6 @@ import 'package:gym_member_app/src/core/utils/height_units.dart';
 import 'package:gym_member_app/src/core/onboarding/profile_setup_prefs.dart';
 import 'package:gym_member_app/src/core/tenant/member_context_provider.dart';
 import 'package:gym_member_app/src/core/tenant/member_profile_provider.dart';
-import 'package:gym_member_app/src/core/theme/app_theme_extensions.dart';
 import 'package:gym_member_app/src/features/profile_setup/models/profile_setup_data.dart';
 import 'package:gym_member_app/src/features/profile_setup/widgets/fitness_goal_list.dart';
 import 'package:gym_member_app/src/features/profile_setup/widgets/profile_setup_scaffold.dart';
@@ -167,7 +166,7 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor = AppSemanticColors.light.accentCoral;
+    const accentColor = Colors.white;
 
     return PageView(
       controller: _controller,
@@ -180,14 +179,6 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
           stepIndex: 0,
           stepCount: _stepCount,
           onSkip: _skip,
-          child: Center(
-            child: RulerValuePicker(
-              min: _useKg ? 35 : 80,
-              max: _useKg ? 180 : 400,
-              value: _weightDisplay,
-              onChanged: _setWeightDisplay,
-            ),
-          ),
           bottom: Column(
             children: [
               Center(
@@ -203,6 +194,14 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
               _continueButton(label: 'Continue'),
             ],
           ),
+          child: Center(
+            child: RulerValuePicker(
+              min: _useKg ? 35 : 80,
+              max: _useKg ? 180 : 400,
+              value: _weightDisplay,
+              onChanged: _setWeightDisplay,
+            ),
+          ),
         ),
         ProfileSetupScaffold(
           title: 'How tall are you?',
@@ -210,7 +209,6 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
           stepIndex: 1,
           stepCount: _stepCount,
           onSkip: _skip,
-          child: Center(child: _heightPicker()),
           bottom: Column(
             children: [
               Center(
@@ -226,6 +224,7 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
               _continueButton(label: 'Continue'),
             ],
           ),
+          child: Center(child: _heightPicker()),
         ),
         ProfileSetupScaffold(
           title: 'What is your age?',
@@ -233,6 +232,7 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
           stepIndex: 2,
           stepCount: _stepCount,
           onSkip: _skip,
+          bottom: _continueButton(label: 'Continue'),
           child: Center(
             child: RulerValuePicker(
               min: 16,
@@ -241,19 +241,18 @@ class _ProfileSetupPageState extends ConsumerState<ProfileSetupPage> {
               onChanged: (age) => setState(() => _data = _data.copyWith(age: age)),
             ),
           ),
-          bottom: _continueButton(label: 'Continue'),
         ),
         ProfileSetupScaffold(
           title: 'What is your fitness goal?',
           subtitle: 'Choose a goal so your gym experience and plans match what you want to achieve.',
           stepIndex: 3,
           stepCount: _stepCount,
+          bottom: _continueButton(label: 'Complete setup'),
           child: FitnessGoalList(
             selectedKey: _data.fitnessGoal,
-            accentColor: AppSemanticColors.light.accentLime,
+            accentColor: Colors.white,
             onSelected: (key) => setState(() => _data = _data.copyWith(fitnessGoal: key)),
           ),
-          bottom: _continueButton(label: 'Complete setup'),
         ),
       ],
     );

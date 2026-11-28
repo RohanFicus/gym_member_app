@@ -75,7 +75,7 @@ class ProductGridShimmer extends StatelessWidget {
         mainAxisSpacing: 10,
       ),
       itemCount: itemCount,
-      itemBuilder: (_, __) => const ProductCardShimmer(),
+      itemBuilder: (_, _) => const ProductCardShimmer(),
     );
   }
 }
@@ -95,8 +95,8 @@ class ShopCategoryBarShimmer extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: 5,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (_, __) => const ShimmerBox(width: 76, height: 36, borderRadius: 18),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, _) => const ShimmerBox(width: 76, height: 36, borderRadius: 18),
           ),
         ),
       ],

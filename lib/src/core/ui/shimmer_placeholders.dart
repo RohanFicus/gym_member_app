@@ -372,8 +372,8 @@ class ShimmerPlanList extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: 4,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (_, __) => const ShimmerBox(width: 72, height: 36, borderRadius: 18),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, _) => const ShimmerBox(width: 72, height: 36, borderRadius: 18),
           ),
         ),
         const SizedBox(height: 16),
@@ -442,8 +442,8 @@ class ShimmerSupportPage extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: 4,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (_, __) => const ShimmerBox(width: 88, height: 40, borderRadius: 20),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, _) => const ShimmerBox(width: 88, height: 40, borderRadius: 20),
           ),
         ),
         const SizedBox(height: 16),

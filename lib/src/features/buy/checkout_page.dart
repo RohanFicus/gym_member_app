@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -129,7 +130,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
           content: Text(
             'Your order #${result.orderId.substring(0, 8)} was submitted for '
             '₹${result.totalAmount.toStringAsFixed(0)}. '
-            'Show this to your gym if needed.',
+            'Your gym will confirm the payment shortly.',
           ),
           actions: [
             FilledButton(
@@ -263,24 +264,44 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                           ],
                         ),
                         const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: FilledButton.icon(
-                            onPressed: member == null
-                                ? null
-                                : () => _payWithUpi(
-                                      upiId: upiId,
-                                      gymName: member.gymName,
-                                      amount: cart.subtotal,
-                                    ),
-                            icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
-                            label: const Text('Pay with UPI'),
+                        if (!kIsWeb) ...[
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.icon(
+                              onPressed: member == null
+                                  ? null
+                                  : () => _payWithUpi(
+                                        upiId: upiId,
+                                        gymName: member.gymName,
+                                        amount: cart.subtotal,
+                                      ),
+                              icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+                              label: const Text('Pay with UPI'),
+                            ),
                           ),
+                          const SizedBox(height: 8),
+                        ] else ...[
+                          Text(
+                            'Copy the UPI ID above and complete the payment in your UPI app.',
+                            style: theme.textTheme.labelSmall?.copyWith(color: semantics.mutedText),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
+                        CheckboxListTile(
+                          value: _paidViaUpi,
+                          onChanged: (value) => setState(() => _paidViaUpi = value ?? false),
+                          title: Text(
+                            'I have completed the UPI payment',
+                            style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          controlAffinity: ListTileControlAffinity.leading,
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
                         ),
                         if (_paidViaUpi) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 6),
                           Text(
-                            'Complete payment in your UPI app, then confirm your order below.',
+                            'Submit your order below for gym confirmation.',
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: colorScheme.primary,
                               fontWeight: FontWeight.w600,
@@ -306,12 +327,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                             height: 20,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Confirm order after payment'),
+                        : const Text('Submit for confirmation'),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Stock is reserved when you confirm. Pay the exact total via UPI before confirming.',
+                  'Pay the exact total via UPI, then submit. Your gym will verify and confirm the order.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelSmall?.copyWith(color: semantics.mutedText, height: 1.35),
                 ),

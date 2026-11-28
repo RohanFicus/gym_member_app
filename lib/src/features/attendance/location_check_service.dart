@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -45,6 +46,18 @@ Future<LocationCheckResult> verifyNearGym({
     return const LocationCheckResult.failure(
       'Location plugin not loaded. Fully stop and reopen the app, then try again.',
     );
+  } on LocationServiceDisabledException {
+    return const LocationCheckResult.failure(
+      'Turn on location services to check in at the gym.',
+    );
+  } on PermissionDeniedException {
+    return const LocationCheckResult.failure(
+      'Location permission is required for gym check-in.',
+    );
+  } on TimeoutException {
+    return const LocationCheckResult.failure(
+      'Location request timed out. Please try again.',
+    );
   }
 }
 
@@ -67,7 +80,10 @@ Future<LocationCheckResult> _verifyNearGym({
   }
 
   final position = await Geolocator.getCurrentPosition(
-    locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.high,
+      timeLimit: Duration(seconds: 15),
+    ),
   );
 
   final distance = _distanceMeters(

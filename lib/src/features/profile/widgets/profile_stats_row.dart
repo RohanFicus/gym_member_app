@@ -15,9 +15,12 @@ class ProfileStatsRow extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final stats = profile.attendanceStats;
 
-    final lastVisit = stats.lastCheckInAt == null
+    final lastCheckIn = stats.lastCheckInAt == null
+        ? null
+        : DateTime.tryParse(stats.lastCheckInAt!)?.toLocal();
+    final lastVisit = lastCheckIn == null
         ? '—'
-        : DateFormat('MMM d').format(DateTime.parse(stats.lastCheckInAt!).toLocal());
+        : DateFormat('MMM d').format(lastCheckIn);
 
     return SizedBox(
       height: 82,
