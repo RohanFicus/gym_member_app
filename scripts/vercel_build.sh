@@ -15,9 +15,9 @@ fi
 export PATH="${FLUTTER_DIR}/bin:${PATH}"
 git config --global --add safe.directory "${FLUTTER_DIR}" || true
 
-flutter --version
-flutter config --enable-web --no-analytics
-flutter pub get
-flutter build web --release --no-tree-shake-icons \
+flutter --suppress-analytics --version
+flutter --suppress-analytics config --enable-web
+flutter --suppress-analytics pub get
+flutter --suppress-analytics build web --release --no-tree-shake-icons \
   --dart-define="SUPABASE_URL=${SUPABASE_URL}" \
   --dart-define="SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}"
